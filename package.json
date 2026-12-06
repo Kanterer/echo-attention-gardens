@@ -1,6 +1,6 @@
 {
   "name": "echo-attention",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "description": "Эхо Внимания: Сады памяти — приключение с парусом, жителями, поручениями и 24 уровнями",
   "scripts": {
