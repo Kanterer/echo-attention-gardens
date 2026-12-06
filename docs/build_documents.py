@@ -27,6 +27,7 @@ def write_tex(d):
     out=[r'\documentclass[12pt,a4paper]{article}',r'\newcommand{\ProjectName}{'+texesc(d['project'])+'}',r'\newcommand{\DocTitle}{'+texesc(d['title'])+'}',r'\newcommand{\DocCode}{'+texesc(d['code'])+'}',r'\newcommand{\DocEdition}{'+texesc(d.get('edition','3.0'))+'}',r'\newcommand{\DocPageCount}{\pageref{doc-last-page}}',r'\input{gost-common.tex}',r'\begin{document}',r'\doccover',r'\docannotation{'+texesc(d['annotation'])+'}']
     for b in d['blocks']:
         t=b['type']
+        if b.get('tex_page_break_before'):out.append(r'\clearpage')
         if t=='body':out.append(texesc(b['text'])+'\n')
         elif t.startswith('heading'):out.append('\\'+{'heading1':'section','heading2':'subsection','heading3':'subsubsection'}[t]+'{'+texesc(b['text'])+'}')
         elif t in ['list','references']:
