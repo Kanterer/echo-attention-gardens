@@ -1,0 +1,17 @@
+{
+  "version": "3.0.0",
+  "core_passed": 82,
+  "core_breakdown": {
+    "engine": 39,
+    "campaign": 24,
+    "content": 11,
+    "music": 8
+  },
+  "ui_passed": 26,
+  "total_passed": 108,
+  "failed": 0,
+  "campaign_frames": 71863,
+  "campaign_simulated_minutes": 19.961944444444445,
+  "human_playtime_minutes": null,
+  "notes": "DOM/Canvas integration in jsdom with @napi-rs/canvas. Native browser layout and human first-play duration are not measured."
+}
