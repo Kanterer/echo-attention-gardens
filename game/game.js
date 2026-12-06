@@ -7,6 +7,7 @@
   const $ = (id) => document.getElementById(id);
   const canvas = $('gameCanvas'), ctx = canvas.getContext('2d'), dialog = $('gameDialog');
   const STORAGE = 'echo-attention.progress.v3';
+  const LARGE_TEXT_STORAGE = 'echo-attention.large-text.v1';
   const QUESTS = Object.fromEntries(LEVELS.flatMap((l)=>(l.quests||[]).map((q)=>[q.id,{...q,levelId:l.id,levelName:l.name}])));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const keys = new Set(), pad = (n) => String(n).padStart(2, '0');
@@ -51,6 +52,9 @@
     cosmetics:{color:'ice',eyes:'visor',hat:'none',trail:'mist',sail:'linen'},
     unlocks:[],sound:false,music:true,volume:.22,totalFrames:0});
   let progress = freshProgress();
+  let largeTextEnabled = false;
+  try { largeTextEnabled = localStorage.getItem(LARGE_TEXT_STORAGE) === '1'; } catch (_) { largeTextEnabled = false; }
+  document.documentElement.classList.toggle('large-text',largeTextEnabled);
 
   function validIds(list, source) {
     return Array.isArray(list) ? [...new Set(list.filter((id) => typeof id === 'string' && Object.hasOwn(source,id)))] : [];
@@ -285,6 +289,15 @@
     if(dialog.open)dialog.close();dialogType=null;sceneSession=null;
     document.body.classList.remove('in-scene');engine.setPaused(false);clearInput();syncAudio();renderHUD();
   }
+  function setLargeText(enabled) {
+    largeTextEnabled=Boolean(enabled);
+    document.documentElement.classList.toggle('large-text',largeTextEnabled);
+    try { localStorage.setItem(LARGE_TEXT_STORAGE,largeTextEnabled?'1':'0'); } catch (_) {}
+    const state=$('largeTextState');
+    if(state) state.textContent=largeTextEnabled?'Включён':'Выключен';
+    const toggle=$('largeTextToggle');
+    if(toggle) toggle.setAttribute('aria-pressed',String(largeTextEnabled));
+  }
   function openDialog(type,html) {
     dialogType=type;engine.setPaused(true);clearInput();dialog.dataset.kind=type;
     document.body.classList.toggle('in-scene',type==='story');
@@ -357,7 +370,7 @@
   function showPause() {
     if(engine.state.mode!=='play')return;
     checkpointSave();returnPanel='game';
-    openDialog('pause','<div class="dialog-kicker">ПАУЗА '+closeIcon+'</div><h2 id="dialogTitle">Сигнал подождёт.</h2><p class="subtitle">'+esc(engine.level.name)+' · '+timeLabel(engine.state.frame)+'<br>'+(engine.state.checkpointId?'Путь сохранён у последнего привала.':'Продолжение будет с начала сектора.')+'</p><div class="pause-grid"><button class="primary-button" data-dialog="close">Продолжить →</button><button class="secondary-button" data-dialog="restart">К привалу <kbd>R</kbd></button><button class="secondary-button" data-dialog="appearance">Облик <kbd>C</kbd></button><button class="secondary-button" data-dialog="journal">Журнал <kbd>J</kbd></button><button class="secondary-button" data-dialog="quests">Поручения <kbd>K</kbd></button><button class="secondary-button" data-dialog="settings">Перенести сохранение</button><button class="secondary-button" data-dialog="help">Подсказка <kbd>H</kbd></button><button class="secondary-button" data-dialog="levels">Карта глав</button></div><div class="pause-bottom"><button class="text-button" data-dialog="full-confirm">Сектор с начала</button><button class="text-button" data-dialog="menu">Главное меню</button></div>');
+    openDialog('pause','<div class="dialog-kicker">ПАУЗА '+closeIcon+'</div><h2 id="dialogTitle">Сигнал подождёт.</h2><p class="subtitle">'+esc(engine.level.name)+' · '+timeLabel(engine.state.frame)+'<br>'+(engine.state.checkpointId?'Путь сохранён у последнего привала.':'Продолжение будет с начала сектора.')+'</p><div class="reading-pref"><button id="largeTextToggle" type="button" class="large-text-toggle" data-dialog="toggle-large-text" aria-pressed="'+largeTextEnabled+'"><span>Крупный текст</span><strong id="largeTextState">'+(largeTextEnabled?'Включён':'Выключен')+'</strong></button><p class="large-text-preview">Так будет выглядеть текст истории</p></div><div class="pause-grid"><button class="primary-button" data-dialog="close">Продолжить →</button><button class="secondary-button" data-dialog="restart">К привалу <kbd>R</kbd></button><button class="secondary-button" data-dialog="appearance">Облик <kbd>C</kbd></button><button class="secondary-button" data-dialog="journal">Журнал <kbd>J</kbd></button><button class="secondary-button" data-dialog="quests">Поручения <kbd>K</kbd></button><button class="secondary-button" data-dialog="settings">Перенести сохранение</button><button class="secondary-button" data-dialog="help">Подсказка <kbd>H</kbd></button><button class="secondary-button" data-dialog="levels">Карта глав</button></div><div class="pause-bottom"><button class="text-button" data-dialog="full-confirm">Сектор с начала</button><button class="text-button" data-dialog="menu">Главное меню</button></div>');
   }
   function showLevels() {
     if(!['levels','story'].includes(dialogType))secondaryDestination();
@@ -565,7 +578,8 @@
     const scene=target.closest('[data-scene]');if(scene){playScene(scene.dataset.scene,()=>showJournal(),true);return;}
     const choice=target.closest('[data-choice]');if(choice){chooseScene(choice.dataset.choice);return;}
     const action=target.closest('[data-dialog]')?.dataset.dialog;
-    if(action==='close')hideDialog();
+    if(action==='toggle-large-text')setLargeText(!largeTextEnabled);
+    else if(action==='close')hideDialog();
     else if(action==='back')returnFromPanel();
     else if(action==='restart')restart();
     else if(action==='full-reset')restart(true);
