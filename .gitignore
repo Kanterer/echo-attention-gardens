@@ -1,0 +1,9 @@
+node_modules/
+tmp/
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.toc
+.DS_Store
