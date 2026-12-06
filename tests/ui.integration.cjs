@@ -7,11 +7,11 @@ const {SCENES,MEMORIES}=require('../game/story.js');
 const {solveLevel,withOptionalMemories}=require('./route.cjs');
 const root=path.resolve(__dirname,'..'),out=path.join(root,'tmp','qa-v3');
 fs.mkdirSync(out,{recursive:true});
-const html=fs.readFileSync(path.join(root,'PLAY.html'),'utf8'),STORAGE='echo-attention.progress.v3';
-const report={version:'3.0.0',node:process.version,jsdom:require('jsdom/package.json').version,checks:[],errors:[],routes:[],
+const html=fs.readFileSync(path.join(root,'PLAY.html'),'utf8'),STORAGE='echo-attention.progress.v3',READING_STORAGE='echo-attention.large-text.v1';
+const report={version:require('../package.json').version,websimRevision:6,node:process.version,jsdom:require('jsdom/package.json').version,checks:[],errors:[],routes:[],
  limitation:'DOM и Canvas проверены в jsdom и @napi-rs/canvas. CSS, реальные диалоги браузера, FPS, длительное профилирование памяти и 60–90 минут первого прохождения человеком этим не подтверждаются.'};
 const pass=(name)=>{report.checks.push(name);console.log('PASS',name);};
-function setup({saved=null,legacy=null,v2=null,blocked=false}={}){
+function setup({saved=null,legacy=null,v2=null,largeText=null,blocked=false}={}){
  const errors=[],vc=new VirtualConsole(),images=new Map();vc.on('jsdomError',(e)=>errors.push(String(e)));
  const dom=new JSDOM(html,{url:'https://echo-attention.test.invalid/',runScripts:'outside-only',pretendToBeVisual:true,virtualConsole:vc});
  const w=dom.window;let nextFrame=null;
@@ -22,7 +22,7 @@ function setup({saved=null,legacy=null,v2=null,blocked=false}={}){
  w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');this.dispatchEvent(new w.Event('close'));};
  w.requestAnimationFrame=(fn)=>{nextFrame=fn;return 1;};
  if(blocked)Object.defineProperty(w,'localStorage',{get(){throw new w.DOMException('Blocked','SecurityError');}});
- else{if(saved!==null)w.localStorage.setItem(STORAGE,saved);if(legacy!==null)w.localStorage.setItem('echo-attention.progress.v1',legacy);if(v2!==null)w.localStorage.setItem('echo-attention.progress.v2',v2);}
+ else{if(saved!==null)w.localStorage.setItem(STORAGE,saved);if(legacy!==null)w.localStorage.setItem('echo-attention.progress.v1',legacy);if(v2!==null)w.localStorage.setItem('echo-attention.progress.v2',v2);if(largeText!==null)w.localStorage.setItem(READING_STORAGE,largeText);}
  for(const s of w.document.querySelectorAll('script')){assert.equal(s.hasAttribute('src'),false);w.eval(s.textContent);}
  const app=w.EchoAttention;
  const key=(code,type='keydown',repeat=false)=>w.document.dispatchEvent(new w.KeyboardEvent(type,{code,key:code,repeat,bubbles:true,cancelable:true}));
@@ -85,6 +85,35 @@ ui.key('Escape');assert.equal(ui.app.getState().dialogType,'pause');
 assert.equal(JSON.stringify(ui.app.getState().player),cancelledPosition);
 ui.click('[data-dialog="close"]');assert.equal(ui.app.getState().paused,false);
 pass('Пауза/потеря фокуса останавливают физику; возврат из мастерской восстанавливает меню паузы');
+
+ui.key('Escape');
+const beforeReading=JSON.stringify(ui.app.getProgress());
+assert.equal(ui.w.document.getElementById('largeTextToggle').getAttribute('aria-pressed'),'false');
+ui.click('#largeTextToggle span');
+assert.ok(ui.w.document.documentElement.classList.contains('large-text'));
+assert.equal(ui.w.document.getElementById('largeTextState').textContent,'Включён');
+assert.equal(ui.w.document.getElementById('largeTextToggle').getAttribute('aria-pressed'),'true');
+assert.equal(ui.w.localStorage.getItem(READING_STORAGE),'1');
+assert.equal(JSON.stringify(ui.app.getProgress()),beforeReading);
+ui.click('[data-dialog="journal"]');ui.click('[data-dialog="back"]');
+assert.equal(ui.w.document.getElementById('largeTextToggle').getAttribute('aria-pressed'),'true');
+ui.click('#largeTextToggle strong');
+assert.equal(ui.w.document.documentElement.classList.contains('large-text'),false);
+assert.equal(ui.w.localStorage.getItem(READING_STORAGE),'0');
+ui.click('#largeTextToggle');
+ui.click('[data-dialog="close"]');
+pass('WebSim v6: крупный текст переключается через вложенные элементы и после пересоздания диалога, не меняя игровой прогресс');
+
+const readingReload=setup({saved:ui.w.localStorage.getItem(STORAGE),largeText:ui.w.localStorage.getItem(READING_STORAGE)});
+assert.ok(readingReload.w.document.documentElement.classList.contains('large-text'));
+readingReload.click('[data-dialog="continue"]');readingReload.skip();readingReload.key('Escape');
+assert.equal(readingReload.w.document.getElementById('largeTextToggle').getAttribute('aria-pressed'),'true');
+readingReload.click('[data-dialog="menu"]');readingReload.click('[data-dialog="new"]');
+readingReload.click('[data-dialog="new-confirm"]');readingReload.skip();
+assert.ok(readingReload.w.document.documentElement.classList.contains('large-text'));
+assert.equal(readingReload.w.localStorage.getItem(READING_STORAGE),'1');
+readingReload.close();
+pass('WebSim v6: отдельная настройка крупного текста восстанавливается после загрузки и сохраняется при новой истории');
 
 ui.app.showLevels();assert.equal(ui.w.document.querySelectorAll('.level-option').length,24);
 assert.equal(ui.w.document.querySelectorAll('.level-option:disabled').length,23);
@@ -228,6 +257,13 @@ pass('Сохранение старой кампании1.0 остаётся ц�
 
 const denied=setup({blocked:true});denied.click('[data-dialog="new"]');denied.skip();
 assert.equal(denied.app.getState().storageAvailable,false);
+denied.key('Escape');denied.click('#largeTextToggle');
+assert.ok(denied.w.document.documentElement.classList.contains('large-text'));
+assert.equal(denied.w.document.getElementById('largeTextState').textContent,'Включён');
+denied.click('[data-dialog="journal"]');denied.click('[data-dialog="back"]');denied.click('#largeTextToggle');
+assert.equal(denied.w.document.documentElement.classList.contains('large-text'),false);
+denied.click('[data-dialog="close"]');
+pass('WebSim v6: при запрете localStorage крупный текст работает в текущей вкладке без исключений');
 denied.key('KeyC');denied.click('[data-cosmetic="mint"]');denied.click('[data-dialog="back"]');
 assert.equal(denied.app.getProgress().cosmetics.color,'mint');
 denied.app.step({right:true});assert.equal(denied.app.getState().player.x,LEVELS[0].start.x+4);denied.close();
