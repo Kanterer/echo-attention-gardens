@@ -1,0 +1,150 @@
+% Shared formatting: GOST 19.106-78, A4 form 1.
+\usepackage[a4paper,left=20mm,right=10mm,top=25mm,bottom=15mm,headheight=28pt,headsep=6pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Tinos}
+\setsansfont{Tinos}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\usepackage{amsmath,amssymb}
+\usepackage{array,tabularx,longtable,booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdfauthor={Борис Шкляр},pdfsubject={Большое домашнее задание по генеративному искусственному интеллекту}}
+\setlength{\parindent}{12.5mm}
+\setlength{\parskip}{0pt}
+\linespread{1.25}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\LTpre}{12pt}
+\setlength{\LTpost}{12pt}
+\setlist[itemize]{label={---},topsep=6pt,itemsep=3pt,parsep=0pt,leftmargin=12.5mm}
+\setlist[enumerate]{label={\arabic*)},topsep=6pt,itemsep=3pt,parsep=0pt,leftmargin=12.5mm}
+\titleformat{\section}{\normalfont\bfseries\centering}{\thesection.}{0.7em}{\MakeUppercase}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\bfseries}{\thesubsubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{48pt}{36pt}
+\titlespacing*{\subsection}{12.5mm}{48pt}{36pt}
+\titlespacing*{\subsubsection}{12.5mm}{36pt}{24pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\brokenpenalty=10000
+\emergencystretch=2em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\normalfont\thepage\\\DocCode}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[C]{\normalfont\thepage\\\DocCode}\renewcommand{\headrulewidth}{0pt}}
+\newcolumntype{L}[1]{>{\raggedright\setlength{\parindent}{0pt}\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\setlength{\parindent}{0pt}\arraybackslash}X}
+\newcommand{\filename}[1]{\nolinkurl{#1}}
+\newcommand{\doccover}{%
+  \hypersetup{pdftitle={\ProjectName. \DocTitle}}%
+  \pagenumbering{gobble}
+  \thispagestyle{empty}
+  \begin{center}
+  Национальный исследовательский ядерный университет «МИФИ»\par
+  \end{center}
+  \vspace{14mm}
+  \noindent\begin{minipage}[t]{0.46\linewidth}
+  СОГЛАСОВАНО\par\vspace{7mm}
+  \rule{\linewidth}{0.3pt}\par
+  {\small должность}\par\vspace{16mm}
+  \rule{\linewidth}{0.3pt}\par
+  {\small подпись, инициалы, фамилия}\par\vspace{5mm}
+  «\rule{7mm}{0.3pt}» \rule{30mm}{0.3pt} 2026 г.
+  \end{minipage}\hfill\begin{minipage}[t]{0.46\linewidth}
+  УТВЕРЖДАЮ\par\vspace{7mm}
+  \rule{\linewidth}{0.3pt}\par
+  {\small должность}\par\vspace{16mm}
+  \rule{\linewidth}{0.3pt}\par
+  {\small подпись, инициалы, фамилия}\par\vspace{5mm}
+  «\rule{7mm}{0.3pt}» \rule{30mm}{0.3pt} 2026 г.
+  \end{minipage}
+  \vspace{25mm}
+  \begin{center}
+  {\Large\bfseries\MakeUppercase{\ProjectName}\par}
+  \vspace{8mm}
+  {\large\DocTitle\par}
+  \vspace{8mm}
+  ЛИСТ УТВЕРЖДЕНИЯ\par
+  \vspace{8mm}
+  \DocCode-ЛУ\par
+  \vspace{4mm}
+  Листов 1\par
+  \end{center}
+  \vfill
+  \hfill\begin{minipage}{0.46\linewidth}
+  Разработал\par\vspace{16mm}
+  \rule{\linewidth}{0.3pt}\par
+  Борис Шкляр\par
+  {\small подпись}\par\vspace{5mm}
+  «\rule{7mm}{0.3pt}» \rule{30mm}{0.3pt} 2026 г.
+  \end{minipage}
+  \vfill
+  \begin{center}2026\end{center}
+  \clearpage
+  \pagenumbering{arabic}
+  \thispagestyle{empty}
+  \begin{center}
+  Национальный исследовательский ядерный университет «МИФИ»\par
+  \vspace{5mm}
+  Большое домашнее задание по дисциплине\par
+  «Генеративный искусственный интеллект: модели и методы»\par
+  \end{center}
+  \vspace{15mm}
+  \noindent Лист утверждения\par
+  \noindent\DocCode-ЛУ\par
+  \vspace{28mm}
+  \begin{center}
+  {\Large\bfseries\MakeUppercase{\ProjectName}\par}
+  \vspace{8mm}
+  {\large\DocTitle\par}
+  \vspace{8mm}
+  \DocCode\par
+  \vspace{5mm}
+  Листов \DocPageCount\par
+  \vspace{10mm}
+  Версия \DocEdition\par
+  \end{center}
+  \vfill
+  \noindent Разработчик: Борис Шкляр\par
+  \vfill
+  \begin{center}Москва\par2026\end{center}
+  \clearpage
+}
+\newcommand{\docannotation}[1]{%
+  \section*{Аннотация}
+  #1
+  \clearpage
+  \renewcommand{\contentsname}{Содержание}
+  \tableofcontents
+  \clearpage
+}
+\newcommand{\registration}{%
+  \clearpage
+  \phantomsection\section*{Лист регистрации изменений}
+  \addcontentsline{toc}{section}{Лист регистрации изменений}
+  \begingroup\small
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{1.5}
+  \noindent\begin{tabularx}{\textwidth}{|L{8mm}|*{4}{L{13mm}|}L{16mm}|L{15mm}|Y|L{14mm}|L{15mm}|}
+  \hline
+  Изм. & \multicolumn{4}{c|}{Номера листов (страниц)} & Всего\newline листов\newline в доку-\newline менте & Номер\newline доку-\newline мента & Входящий номер и дата & Подпись & Дата\\\cline{2-5}
+  & изме-\newline ненных & заме-\newline ненных & новых & аннули-\newline рован-\newline ных & & & & &\\\hline
+  \rule{0pt}{12mm} & & & & & & & & &\\\hline
+  \rule{0pt}{12mm} & & & & & & & & &\\\hline
+  \rule{0pt}{12mm} & & & & & & & & &\\\hline
+  \rule{0pt}{12mm} & & & & & & & & &\\\hline
+  \rule{0pt}{12mm} & & & & & & & & &\\\hline
+  \rule{0pt}{12mm} & & & & & & & & &\\\hline
+  \end{tabularx}
+  \endgroup
+}

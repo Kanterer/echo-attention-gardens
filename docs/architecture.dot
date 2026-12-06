@@ -1,0 +1,21 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad="0.16", nodesep="0.45", ranksep="0.40"];
+ node [shape=box, style="rounded,filled", color="#333333", fillcolor="#f4f4f4", fontname="DejaVu Sans", fontsize=12, margin="0.12,0.07"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#444444", arrowsize=0.65];
+ ui [label="index.html + style.css\nЭкран, меню, кнопки, диалоги"];
+ game [label="game.js\nВвод, Canvas, NPC, сцены, журналы"];
+ levels [label="levels.js\n24 карты, ветер, NPC, квесты"];
+ story [label="story.js\nСцены, персонажи, память"];
+ storage [label="localStorage v3 / JSON\nПрогресс, привал, квесты, внешность"];
+ engine [label="engine.js / GameEngine\nВнимание, парус, ветер, квесты"];
+ music [label="music.js / Web Audio\nМузыка, эффекты, громкость"];
+ ui -> game [dir=both,label="события и DOM"];
+ game -> storage [dir=both,label="сохранение"];
+ game -> engine [dir=both,label="команды / состояние"];
+ game -> music [label="глава / настройки"];
+ levels -> engine [label="карта"];
+ story -> game [label="тексты"];
+ {rank=same; ui; story;}
+ {rank=same; game; levels;}
+ {rank=same; storage; engine; music;}
+}

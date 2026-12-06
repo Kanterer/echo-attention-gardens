@@ -1,0 +1,121 @@
+[
+  {
+    "title": "Введение",
+    "number": "1.",
+    "level": 1,
+    "bookmark": "sec_0",
+    "idx": 0
+  },
+  {
+    "title": "Назначение и область применения",
+    "number": "2.",
+    "level": 1,
+    "bookmark": "sec_3",
+    "idx": 3
+  },
+  {
+    "title": "Технические характеристики",
+    "number": "3.",
+    "level": 1,
+    "bookmark": "sec_6",
+    "idx": 6
+  },
+  {
+    "title": "Постановка задачи и границы версии",
+    "number": "3.1.",
+    "level": 2,
+    "bookmark": "sec_7",
+    "idx": 7
+  },
+  {
+    "title": "Модель внимания",
+    "number": "3.2.",
+    "level": 2,
+    "bookmark": "sec_10",
+    "idx": 10
+  },
+  {
+    "title": "Физика и новые объекты",
+    "number": "3.3.",
+    "level": 2,
+    "bookmark": "sec_15",
+    "idx": 15
+  },
+  {
+    "title": "Кампания и обучение",
+    "number": "3.4.",
+    "level": 2,
+    "bookmark": "sec_22",
+    "idx": 22
+  },
+  {
+    "title": "Сюжет, журнал и внешность",
+    "number": "3.5.",
+    "level": 2,
+    "bookmark": "sec_26",
+    "idx": 26
+  },
+  {
+    "title": "Сохранение и восстановление",
+    "number": "3.6.",
+    "level": 2,
+    "bookmark": "sec_30",
+    "idx": 30
+  },
+  {
+    "title": "Состав программных средств",
+    "number": "3.7.",
+    "level": 2,
+    "bookmark": "sec_34",
+    "idx": 34
+  },
+  {
+    "title": "Применение генеративного ИИ",
+    "number": "3.8.",
+    "level": 2,
+    "bookmark": "sec_38",
+    "idx": 38
+  },
+  {
+    "title": "Проверка результата и длительность",
+    "number": "3.9.",
+    "level": 2,
+    "bookmark": "sec_42",
+    "idx": 42
+  },
+  {
+    "title": "Порядок запуска",
+    "number": "3.10.",
+    "level": 2,
+    "bookmark": "sec_49",
+    "idx": 49
+  },
+  {
+    "title": "Ожидаемые технико-экономические показатели",
+    "number": "4.",
+    "level": 1,
+    "bookmark": "sec_51",
+    "idx": 51
+  },
+  {
+    "title": "Источники, использованные при разработке",
+    "number": "5.",
+    "level": 1,
+    "bookmark": "sec_54",
+    "idx": 54
+  },
+  {
+    "title": "Приложение. Контрольный кадр игрового поля",
+    "number": "",
+    "level": 1,
+    "bookmark": "sec_56",
+    "idx": 56
+  },
+  {
+    "title": "Лист регистрации изменений",
+    "number": "",
+    "level": 1,
+    "bookmark": "registration",
+    "idx": 9999
+  }
+]

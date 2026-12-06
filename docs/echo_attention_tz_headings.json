@@ -1,0 +1,142 @@
+[
+  {
+    "title": "Введение",
+    "number": "1.",
+    "level": 1,
+    "bookmark": "sec_0",
+    "idx": 0
+  },
+  {
+    "title": "Основания для разработки",
+    "number": "2.",
+    "level": 1,
+    "bookmark": "sec_3",
+    "idx": 3
+  },
+  {
+    "title": "Назначение разработки",
+    "number": "3.",
+    "level": 1,
+    "bookmark": "sec_6",
+    "idx": 6
+  },
+  {
+    "title": "Функциональное назначение",
+    "number": "3.1.",
+    "level": 2,
+    "bookmark": "sec_7",
+    "idx": 7
+  },
+  {
+    "title": "Эксплуатационное назначение",
+    "number": "3.2.",
+    "level": 2,
+    "bookmark": "sec_9",
+    "idx": 9
+  },
+  {
+    "title": "Требования к программе",
+    "number": "4.",
+    "level": 1,
+    "bookmark": "sec_11",
+    "idx": 11
+  },
+  {
+    "title": "Требования к функциональным характеристикам",
+    "number": "4.1.",
+    "level": 2,
+    "bookmark": "sec_12",
+    "idx": 12
+  },
+  {
+    "title": "Требования к надежности",
+    "number": "4.2.",
+    "level": 2,
+    "bookmark": "sec_38",
+    "idx": 38
+  },
+  {
+    "title": "Условия эксплуатации",
+    "number": "4.3.",
+    "level": 2,
+    "bookmark": "sec_41",
+    "idx": 41
+  },
+  {
+    "title": "Требования к техническим средствам",
+    "number": "4.4.",
+    "level": 2,
+    "bookmark": "sec_43",
+    "idx": 43
+  },
+  {
+    "title": "Информационная и программная совместимость",
+    "number": "4.5.",
+    "level": 2,
+    "bookmark": "sec_46",
+    "idx": 46
+  },
+  {
+    "title": "Маркировка и упаковка",
+    "number": "4.6.",
+    "level": 2,
+    "bookmark": "sec_49",
+    "idx": 49
+  },
+  {
+    "title": "Транспортирование и хранение",
+    "number": "4.7.",
+    "level": 2,
+    "bookmark": "sec_51",
+    "idx": 51
+  },
+  {
+    "title": "Специальные требования",
+    "number": "4.8.",
+    "level": 2,
+    "bookmark": "sec_53",
+    "idx": 53
+  },
+  {
+    "title": "Требования к программной документации",
+    "number": "5.",
+    "level": 1,
+    "bookmark": "sec_56",
+    "idx": 56
+  },
+  {
+    "title": "Технико-экономические показатели",
+    "number": "6.",
+    "level": 1,
+    "bookmark": "sec_59",
+    "idx": 59
+  },
+  {
+    "title": "Стадии и этапы разработки",
+    "number": "7.",
+    "level": 1,
+    "bookmark": "sec_62",
+    "idx": 62
+  },
+  {
+    "title": "Порядок контроля и приемки",
+    "number": "8.",
+    "level": 1,
+    "bookmark": "sec_65",
+    "idx": 65
+  },
+  {
+    "title": "Приложение. Источники и нормативные документы",
+    "number": "",
+    "level": 1,
+    "bookmark": "sec_69",
+    "idx": 69
+  },
+  {
+    "title": "Лист регистрации изменений",
+    "number": "",
+    "level": 1,
+    "bookmark": "registration",
+    "idx": 9999
+  }
+]
