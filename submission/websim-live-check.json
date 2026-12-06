@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-06",
+  "project_url": "https://websim.com/p/hn1ihyirgob4hxuhpzpa",
+  "revision": 6,
+  "method": "Manual interaction with logged-out Chrome through CUA; read-only computed style measurements on rendered DOM",
+  "checks": {
+    "public_menu_without_login": true,
+    "opening_scene": true,
+    "gameplay_and_tutorial_visible": true,
+    "large_text_preview_px": {
+      "off": 16,
+      "on_settled": 20,
+      "off_again": 16
+    },
+    "story_body_px": {
+      "off": 19,
+      "on": 23.75
+    },
+    "replay_from_journal": true,
+    "story_buttons_visible": [
+      "Пропустить разговор",
+      "Дальше →"
+    ],
+    "reload_persistence": {
+      "toggle": "Крупный текстВключён",
+      "root_class": "large-text",
+      "preview_px": 20
+    },
+    "restored_progress": "Sector1 at saved checkpoint",
+    "game_origin_error_logs_in_available_buffer": []
+  },
+  "limits": [
+    "Full human playthrough not performed;60–90 minutes remains a design target.",
+    "Mobile viewport and failure of browser storage not manually simulated.",
+    "Initial immediate style read after toggle preceded settled rendering; subsequent rendered measurement20px.",
+    "No claim that captured console buffer includes all historical messages."
+  ]
+}

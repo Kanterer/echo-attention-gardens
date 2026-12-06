@@ -439,5 +439,7 @@
       "routeSteps": 67,
       "platforms": 66
     }
-  ]
+  ],
+  "tested_release": "3.0.1",
+  "websim_revision": 6
 }

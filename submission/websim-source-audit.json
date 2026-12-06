@@ -1,0 +1,183 @@
+{
+  "release_version": "3.0.1",
+  "application_ui_version": "3.0",
+  "websim_revision": 6,
+  "websim_url": "https://websim.com/p/hn1ihyirgob4hxuhpzpa",
+  "websim_revision_url": "https://websim.com/p/hn1ihyirgob4hxuhpzpa/6",
+  "canonical_files": {
+    "index.html": {
+      "bytes": 8483,
+      "sha256": "f76ddd1274f3c2a7f5608b7e180be6120ca30599510e722c416ebf1dec483d97",
+      "byte_identical_to_websim_export": true
+    },
+    "app.js": {
+      "bytes": 234576,
+      "sha256": "0eeb02a6f4e71592eebbe4467d2d9a3c545072c2b9a33030c392a010dbf55c9f",
+      "byte_identical_to_websim_export": true
+    },
+    "style.css": {
+      "bytes": 29160,
+      "sha256": "1186d3cd25c06daf3cdbc8ad2e88bc637289987dbc955cb9b1698e1c783c7e12",
+      "byte_identical_to_websim_export": true
+    }
+  },
+  "unchanged_modules": {
+    "levels.js": {
+      "unchanged_from_baseline": true,
+      "sha256": "03f4b63442d54f5f8c33346f16006cbb086b986d204cec692cd8d6f35eb14036"
+    },
+    "story.js": {
+      "unchanged_from_baseline": true,
+      "sha256": "c34f01dbdde91d8c0aa57e76ff57e1491ca56989e05ddd7b3333e1d47d234b3e"
+    },
+    "engine.js": {
+      "unchanged_from_baseline": true,
+      "sha256": "fa329783d7c4fd9e8debd2ff1a36bff707eb99dd91f5f4375862adb433866f4e"
+    },
+    "music.js": {
+      "unchanged_from_baseline": true,
+      "sha256": "22e79bff9cb08fe96b1a18469f709b7089e30e0350650c9069a49662ed3aa087"
+    }
+  },
+  "source_sync": "game/game.js matches the fifth IIFE segment of app.js; game/style.css is byte-identical to root style.css; build validates all five modules",
+  "build": {
+    "command": "npm run build",
+    "input_files": [
+      "index.html",
+      "app.js",
+      "style.css"
+    ],
+    "output": "PLAY.html",
+    "bytes": 272171,
+    "sha256": "046f7f53b8fb96a1167d1f2de9f67314d17a9bad3b68b311f964f15e24df12f8",
+    "external_scripts_or_stylesheets": 0,
+    "external_network_references_found": 0,
+    "status": "passed",
+    "idempotent": true
+  },
+  "large_text": {
+    "preference_key": "echo-attention.large-text.v1",
+    "storage_values": [
+      "0",
+      "1"
+    ],
+    "root_class": "large-text",
+    "independent_of_progress": true,
+    "delegated_click_handler": true,
+    "blocked_storage_fallback": "current tab only",
+    "sample_px": [
+      16,
+      20
+    ],
+    "desktop_dialogue_px": [
+      19,
+      23.75
+    ],
+    "desktop_journal_memory_px": [
+      16,
+      20
+    ],
+    "mobile_breakpoint_px": 820,
+    "mobile_dialogue_px": [
+      16,
+      20
+    ],
+    "mobile_journal_memory_px": [
+      14,
+      17.5
+    ],
+    "css_values_status": "inspected code; actual browser geometry checked separately by root"
+  },
+  "automated_checks": {
+    "node_tests": 82,
+    "dom_canvas_checks": 29,
+    "total": 111,
+    "failed": 0,
+    "javascript_syntax": "node --check app.js passed",
+    "ui_report": {
+      "version": "3.0.1",
+      "websimRevision": 6,
+      "node": "v24.22.3",
+      "jsdom": "31.0.0",
+      "checks": [
+        "Автономная версия3.0 открывает главное меню, шесть глав и Canvas без внешних скриптов",
+        "Новая история показывает диалог; Enter без автоповтора и пропуск сохраняют разговор в журнале",
+        "Короткий туториал реагирует на движение и прыжок; его можно пропустить и повторить через H",
+        "Мышь учитывает масштаб; способности закрыты в начале и линза открывается со второй главы",
+        "Пауза/потеря фокуса останавливают физику; возврат из мастерской восстанавливает меню паузы",
+        "WebSim v6: крупный текст переключается через вложенные элементы и после пересоздания диалога, не меняя игровой прогресс",
+        "WebSim v6: отдельная настройка крупного текста восстанавливается после загрузки и сохраняется при новой истории",
+        "Карта содержит24сектора и блокирует закрытые;20повторов не дублируют ввод",
+        "Цвет, лицо, аксессуар и след меняются сразу и переживают загрузку; закрытые предметы выбрать нельзя",
+        "Кастомизация меняет отрисовку, сохраняя физические параметры персонажа",
+        "Пять представительных маршрутов проходят через standalone UI: обучение, парус/ветер, поручения, реле, Q, движение/пульсы и все записи",
+        "Найденные записи открывают косметику и читаются в журнале; возврат ведёт к экрану завершения",
+        "Продолжение и R возвращают к безопасному маяку с ключами/реле; подсказка не ломает экран падения",
+        "Полный перезапуск сбрасывает часы интерфейса: путь и перезарядка продолжают обновляться",
+        "Финальный выбор доступен с клавиатуры и сохраняется до окончания сцены; после перезагрузки сцена продолжается",
+        "Последний сектор в standalone приводит к выбору судьбы Архива, сохранённой концовке и100%кампании",
+        "Две концовки различаются; пересмотр из журнала не переписывает выбранный финал",
+        "Новая игра требует подтверждения; отказ сохраняет пройденную кампанию",
+        "Новая история очищает прежнюю выбранную запись журнала и сохраняет открытые аксессуары",
+        "Повреждённое сохранение и неизвестные IDs/облики безопасно отбрасываются",
+        "Сохранение старой кампании1.0 остаётся целым и не выдаётся за прогресс24новыхкарт",
+        "WebSim v6: при запрете localStorage крупный текст работает в текущей вкладке без исключений",
+        "При запрете localStorage игра и облик работают в текущей вкладке",
+        "Версия2 переносит три пройденных уровня, журнал и облик; продолжение идёт с четвёртого, старый файл сохранения не меняется",
+        "Экспорт и импорт JSON переносят путь между файлами; версии2/3 принимаются, повреждённый импорт сохраняет текущий путь",
+        "NPC виден с первого уровня: F принимает поручение и открывает сцену с портретом; K и перезагрузка сохраняют активную задачу",
+        "Реальный маршрут первого поручения приводит к сдаче и награде; листовой парус открывается и сохраняется вместе с завершённым квестом",
+        "Shift раскрывает парус со второго уровня, отпускание убирает его; пауза замораживает полёт и очищает удерживаемую клавишу",
+        "Музыка, громкость и эффекты независимы; сцена приглушает тему, а стрелки на ползунке и Space на кнопке не запускают движение"
+      ],
+      "errors": [],
+      "routes": [
+        {
+          "id": "last-light",
+          "frames": 1609
+        },
+        {
+          "id": "wind-letters",
+          "frames": 2806
+        },
+        {
+          "id": "silent-switch",
+          "frames": 3028
+        },
+        {
+          "id": "hold-a-moment",
+          "frames": 3092
+        },
+        {
+          "id": "erasure-rhythm",
+          "frames": 3283
+        },
+        {
+          "id": "dawn",
+          "frames": 3855
+        }
+      ],
+      "limitation": "DOM и Canvas проверены в jsdom и @napi-rs/canvas. CSS, реальные диалоги браузера, FPS, длительное профилирование памяти и 60–90 минут первого прохождения человеком этим не подтверждаются."
+    }
+  },
+  "limitations": [
+    "DOM/Canvas integration uses jsdom and @napi-rs/canvas, not native browser rendering.",
+    "60–90 minutes is a design target; no full human timing trial was performed.",
+    "The canonical three-file export uses an external ES-module script; use HTTP hosting for index.html or open standalone PLAY.html for offline launch."
+  ],
+  "live_browser_validation": {
+    "receipt": "websim-live-check.json",
+    "performed_by": "root agent through WebSim public UI",
+    "preview_px_sequence": [
+      16,
+      20,
+      16
+    ],
+    "dialogue_px": [
+      19,
+      23.75
+    ],
+    "reloaded_preference_on": true,
+    "story_and_journal_controls_visible": true
+  }
+}

@@ -1,5 +1,7 @@
 {
-  "version": "3.0.0",
+  "version": "3.0.1",
+  "application_ui_version": "3.0",
+  "websim_revision": 6,
   "core_passed": 82,
   "core_breakdown": {
     "engine": 39,
@@ -7,11 +9,19 @@
     "content": 11,
     "music": 8
   },
-  "ui_passed": 26,
-  "total_passed": 108,
+  "ui_passed": 29,
+  "total_passed": 111,
   "failed": 0,
   "campaign_frames": 71863,
   "campaign_simulated_minutes": 19.961944444444445,
   "human_playtime_minutes": null,
-  "notes": "DOM/Canvas integration in jsdom with @napi-rs/canvas. Native browser layout and human first-play duration are not measured."
+  "runtime": {
+    "node": "v24.22.3",
+    "jsdom": "31.0.0",
+    "canvas": "@napi-rs/canvas"
+  },
+  "build_idempotent": true,
+  "standalone_sha256": "046f7f53b8fb96a1167d1f2de9f67314d17a9bad3b68b311f964f15e24df12f8",
+  "live_browser_receipt": "websim-live-check.json",
+  "notes": "111 automated checks rerun on synchronized WebSim v6 sources and rebuilt PLAY.html. DOM/Canvas integration uses jsdom and @napi-rs/canvas. Native WebSim reading controls have a separate browser receipt. Human first-play duration and FPS are not measured."
 }

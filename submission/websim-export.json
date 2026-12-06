@@ -1,0 +1,24 @@
+{
+  "project_url": "https://websim.com/p/hn1ihyirgob4hxuhpzpa",
+  "revision_url": "https://websim.com/p/hn1ihyirgob4hxuhpzpa/6",
+  "revision": 6,
+  "username": "Kanter",
+  "download_sha256": "96954a06b052dd188dd54cb68f54aed72c96f2d038d83359d5374aff66d22935",
+  "download_bytes": 272519,
+  "files": {
+    "index.html": {
+      "bytes": 8483,
+      "sha256": "f76ddd1274f3c2a7f5608b7e180be6120ca30599510e722c416ebf1dec483d97"
+    },
+    "style.css": {
+      "bytes": 29160,
+      "sha256": "1186d3cd25c06daf3cdbc8ad2e88bc637289987dbc955cb9b1698e1c783c7e12"
+    },
+    "app.js": {
+      "bytes": 234576,
+      "sha256": "0eeb02a6f4e71592eebbe4467d2d9a3c545072c2b9a33030c392a010dbf55c9f"
+    }
+  },
+  "public_access": "Verified through logged-out WebSim UI; game menu visible",
+  "retrieval_method": "WebSim Share menu > Download"
+}
