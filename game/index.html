@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee4cc">
+  <meta name="description" content="Эхо Внимания: Сады памяти. История о поисках дочери среди живых садов Архива. Плащ-парус, жители и их маленькие истории.">
+  <title>Эхо Внимания — Сады памяти</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="levels.js" defer></script>
+  <script src="story.js" defer></script>
+  <script src="engine.js" defer></script>
+  <script src="music.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="page-glow glow-cyan" aria-hidden="true"></div><div class="page-glow glow-pink" aria-hidden="true"></div>
+  <div class="app">
+    <header class="header">
+      <a class="brand" href="#" id="brandLink" aria-label="Эхо Внимания: выбор уровня">
+        <span class="brand-mark" aria-hidden="true">❧</span>
+        <span><strong>ЭХО ВНИМАНИЯ</strong><small>САДЫ ПАМЯТИ · ИСТОРИЯ В ШЕСТИ ГЛАВАХ</small></span>
+      </a>
+      <div class="context-status"><span>ПУТЬ ДО ДОМА</span><div class="context-pips" id="contextPips"></div><strong id="contextPercent">0%</strong></div>
+      <nav class="utility-nav" aria-label="Меню игры">
+        <button id="questsButton" title="Поручения · K">Поручения</button>
+        <button id="journalButton" title="Журнал · J" aria-label="Журнал истории (J)">Журнал</button>
+        <button id="appearanceButton" title="Облик · C" aria-label="Настроить персонажа (C)">Облик</button>
+        <button id="helpButton" title="Подсказка · H" aria-label="Помощь и управление (H)">?</button>
+      </nav>
+      <div class="audio-controls" aria-label="Музыка и звуки">
+      <button id="musicButton" class="music-button" aria-pressed="true" title="Включить или выключить музыку">♫ <span>Музыка</span></button>
+      <input id="musicVolume" type="range" min="0" max="100" value="22" aria-label="Громкость музыки" title="Громкость музыки">
+      <button class="icon-button" id="soundButton" aria-label="Включить звуковые эффекты" aria-pressed="false" title="Звуковые эффекты">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sound-off" d="m16 9 5 6m0-6-5 6"/><path class="sound-on" d="M15 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></svg>
+      </button>
+      </div>
+    </header>
+    <main>
+      <section class="stage-heading" aria-label="Состояние игры">
+        <button class="stage-name" id="levelsButton" title="Выбор уровня"><span class="stage-number" id="stageNumber">01</span><span><span class="kicker" id="stageSubtitle">САДЫ ПАМЯТИ</span><strong id="stageTitle">Последний свет</strong></span><span class="stage-chevron">⌄</span></button>
+        <div class="lens-control" role="group" aria-label="Линза внимания"><span class="lens-title">ЛИНЗА</span><button id="matterButton" class="lens active" aria-pressed="true"><i class="matter-icon"></i>Материя<span>1</span></button><button id="memoryButton" class="lens" aria-pressed="false"><i class="memory-icon"></i>Память<span>2</span></button><kbd>E ⇄</kbd></div>
+        <div class="stage-actions"><button class="glide-button" id="glideButton" title="Удерживай Shift в воздухе"><kbd>Shift</kbd><span id="glideLabel">Парус</span></button><button class="freeze-button" id="freezeButton" title="Закрепить платформу на 4 секунды · Q"><kbd>Q</kbd><span id="freezeLabel">Закрепить</span></button><button class="icon-button" id="restartButton" aria-label="К привалу (R)" title="К привалу · R"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></svg></button><button class="icon-button" id="pauseButton" aria-label="Пауза (Escape)" title="Пауза · Esc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></div>
+      </section>
+      <section class="objective-bar" aria-label="Текущая цель"><span class="objective-mark">◈</span><p id="objectiveText">Найти сигнал Миры</p><span id="inventoryLabel"></span></section>
+      <section class="game-frame" aria-label="Платформер Эхо Внимания">
+        <div class="frame-top"><span><i class="live-dot"></i><span id="signalStatus">СИГНАЛ АКТИВЕН</span></span><span class="flow">ВНИМАНИЕ · ПАМЯТЬ · ДОМ</span><span id="attemptLabel">ПОПЫТКА 01</span></div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="gameCanvas" width="1280" height="720" tabindex="0" aria-label="Игровое поле. A и D — движение, Space — прыжок, мышь — внимание, E — линза, Q — закрепить, Shift — парус, F — разговор или устройство, K — поручения, R — к привалу, H — помощь.">Для игры включи JavaScript и поддержку Canvas.</canvas>
+          <aside class="tutorial-card" id="tutorialCard" hidden aria-live="polite"></aside>
+          <aside class="ability-hint" id="abilityHint" hidden><button data-glide-close aria-label="Закрыть подсказку паруса">×</button><strong>Плащ умеет летать.</strong><p>Прыгни и удерживай <kbd>Shift</kbd>. Ветер поднимет тебя, а над пропастью парус замедлит падение. Отпусти клавишу, чтобы приземлиться.</p></aside>
+          <button class="quest-tracker" id="questTracker" hidden aria-label="Открыть поручения"></button>
+          <div class="interaction-prompt" id="interactionPrompt" hidden><kbd>F</kbd> включить ретранслятор</div>
+          <div class="aim-hud" aria-live="off"><span>ВНИМАНИЕ</span><strong id="weightValue">0.00</strong><div><i id="weightBar"></i><b></b></div></div>
+          <div class="game-toast" id="gameToast" role="status" hidden></div>
+        </div>
+        <div class="frame-bottom"><span><i class="token-icon"></i><span id="checkpointLabel">ТОЧКА ВХОДА</span></span><span id="layerStatus">СЛОЙ 01 / МАТЕРИЯ</span><span class="portal-status" id="exitStatus">ВЫХОД →</span></div>
+      </section>
+      <div class="route-strip" aria-label="Путь по уровню"><span>ВХОД</span><div id="routeTrack"></div><span>ВЫХОД</span></div>
+      <div class="touch-controls" aria-label="Экранное управление"><button data-touch="left" aria-label="Влево">←</button><button data-touch="right" aria-label="Вправо">→</button><button data-touch="jump" aria-label="Прыжок">↑</button><button data-touch="glide" aria-label="Удерживать парус">Парус</button><button id="touchLens" aria-label="Сменить линзу">◈ ⇄</button><button id="touchFreeze" aria-label="Закрепить">Q</button><button id="touchInteract" aria-label="Разговор или устройство">F</button></div>
+      <footer class="footer"><div class="controls"><span><kbd>A</kbd><kbd>D</kbd> движение</span><span><kbd>SPACE</kbd> прыжок</span><span class="mouse-control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 14 10-7 1-3 7-4-18Z"/></svg> внимание</span><span><kbd>E</kbd> линза</span><span><kbd>Q</kbd> закрепить</span><span><kbd>SHIFT</kbd> парус</span><span><kbd>F</kbd> говорить</span><span><kbd>K</kbd> поручения</span><span><kbd>H</kbd> помощь</span></div><span class="save-status" id="saveStatus"><i></i>Прогресс сохранен</span></footer>
+    </main>
+  </div>
+  <dialog id="gameDialog" aria-labelledby="dialogTitle"><div id="dialogContent" class="dialog-content"></div></dialog>
+  <input id="saveFileInput" type="file" accept=".json,application/json" hidden>
+  <div class="sr-only" id="liveState" aria-live="polite"></div>
+  <noscript><div class="noscript">Для запуска игры включи JavaScript.</div></noscript>
+</body>
+</html>
